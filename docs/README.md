@@ -1,21 +1,42 @@
-# Documentation
+# OpenGL Scene Demos: documentation
 
-This folder documents the repo: its architecture, its decisions and its requirements. The repo holds two small C++ OpenGL and GLUT programs, `Background/` and `Running version/`.
+The repo holds two small C++ programs that draw 2D scenes with legacy OpenGL and GLUT: the
+`Background/` prototype (a scrolling platformer scene) and the `Running version/` desert scene
+with a running player. They are learning projects for readers who want to see how a scene is
+built from drawing functions.
 
-## What is in each folder
+## The five pillars
 
-| Location | Holds |
-|----------|-------|
-| [architecture/](architecture/README.md) | Architecture documentation in the arc42 structure, 12 sections |
-| [adr/](adr/README.md) | Architecture Decision Records, with an index and a template |
-| [requirements/traceability-matrix.md](requirements/traceability-matrix.md) | Requirements traceability matrix: requirement, design, code, tests and status |
+| # | Pillar | What it answers | Start here |
+|---|--------|-----------------|------------|
+| 1 | Docs as Code | How these docs are written, reviewed and kept current | [01-docs-as-code](01-docs-as-code/README.md) |
+| 2 | arc42 | The whole architecture, in 12 standard sections | [02-arc42](02-arc42/README.md) |
+| 3 | C4 model | Architecture diagrams: context → containers → components → code | [03-c4-model](03-c4-model/README.md) |
+| 4 | ADR (MADR) | Why each significant technical decision was made | [04-adr](04-adr/README.md) |
+| 5 | RTM | Requirement → design → code → test, and the gaps | [05-rtm](05-rtm/README.md) |
 
-The repo root also has existing notes (`README.md`, `ARCHITECTURE.md`, `CLAUDE.md`). They are outside this folder and are not changed by it.
+## Where to start
 
-## Docs as code
+| You are… | Read |
+|----------|------|
+| New to the project | [arc42 §1 Introduction](02-arc42/01-introduction-and-goals.md), then [C4 Level 1](03-c4-model/01-system-context.md) and [Level 2](03-c4-model/02-container.md) |
+| About to change the code | [Docs as Code guide](01-docs-as-code/README.md) and [ADR index](04-adr/README.md) |
+| Reviewing or testing | [Traceability matrix](05-rtm/README.md) |
+| Running or building it | [arc42 §7 Deployment view](02-arc42/07-deployment-view.md) |
 
-- Docs live in this repository, next to the code they describe.
-- Docs are Markdown. Diagrams are Mermaid, written inline so they render on GitHub.
-- A change to the code and its docs goes in the same pull request.
-- A new architectural decision gets a new ADR in [adr/](adr/README.md). Never rewrite an accepted ADR. Supersede it with a new one.
-- Every new requirement gets a row in the [traceability matrix](requirements/traceability-matrix.md).
+## Other documentation
+
+These files are outside `docs/`. They are the project's own notes and were not changed by this
+documentation.
+
+- [README.md](../README.md): the repo title only.
+- [Background/README.md](../Background/README.md): the prototype's features, build steps and controls.
+- [Background/code.md](../Background/code.md): notes on the prototype's code, scroll and frame dump.
+- [Running version/README.md](../Running%20version/README.md): the desert scene's features, build command and controls.
+- [ARCHITECTURE.md](../ARCHITECTURE.md) and [CLAUDE.md](../CLAUDE.md): older notes at the repo root. They were not reviewed for these pages.
+
+## Status
+
+| Generated | Commit | Scope |
+|-----------|--------|-------|
+| 2026-12-06 | `331290a` | Whole repository: migrated from the 2026-12-05 layout, facts re-checked against the code |

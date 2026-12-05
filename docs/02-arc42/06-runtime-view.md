@@ -1,5 +1,8 @@
 # 6. Runtime view
 
+The purpose of this section is to show the three flows that matter most at run time: the
+prototype's frame loop, the prototype's frame dump, and the desert scene's timer and pause.
+
 ## Scenario 1: Background frame loop
 
 The prototype starts, then redraws and scrolls about 60 times per second.
@@ -22,9 +25,14 @@ sequenceDiagram
   Display->>GLUT: swap buffers
 ```
 
+Notable points: `update` reads `glutGet(GLUT_ELAPSED_TIME)`, so the scroll speed does not depend on
+the frame rate. The speed grows by `ACCEL` (2.0 units per second) up to `MAX_SPEED` (320), in
+`Background/game.cpp`.
+
 ## Scenario 2: Background frame dump
 
-Run with `--dump <file>`, the prototype writes one frame and exits. It reads the optional `--scroll <units>` value first.
+Run with `--dump <file>`, the prototype writes one frame and exits. It reads the optional
+`--scroll <units>` value first.
 
 ```mermaid
 sequenceDiagram
@@ -40,9 +48,13 @@ sequenceDiagram
   Display->>User: exit with status 0
 ```
 
-## Scenario 3: Running version tick and pause
+Notable points: `writePPM` reads the back buffer after `glFlush()`, and returns without a message
+if the buffer allocation or the file open fails (see [§8](08-crosscutting-concepts.md)).
 
-The current scene runs its own timer. Pressing P flips a flag that stops the time step.
+## Scenario 3: Desert Scene tick and pause
+
+The desert scene runs its own timer. Pressing P flips a flag that stops the time step and the
+player's animation.
 
 ```mermaid
 sequenceDiagram
@@ -58,4 +70,7 @@ sequenceDiagram
   Keys->>Keys: P toggles pause
 ```
 
-Space does not start a jump in this flow. The keyboard handler in `Running version/desert_scene.cpp` has the call commented out.
+Space does not start a jump in this flow. The keyboard handler in `Running version/desert_scene.cpp`
+has the call commented out. The player preview (`PLAYER_DEMO`) does bind SPACE to a jump.
+
+**Evidence:** `Background/game.cpp`, `Running version/desert_scene.cpp`, `Running version/player.cpp`
